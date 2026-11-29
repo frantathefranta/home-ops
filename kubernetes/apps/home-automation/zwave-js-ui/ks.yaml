@@ -26,3 +26,4 @@ spec:
     substitute:
       APP: *app
       KOPIUR_CAPACITY: 500Mi
+      KOPIUR_CACHE_CAPACITY: 4Gi
