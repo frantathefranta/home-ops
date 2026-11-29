@@ -10,6 +10,9 @@ The ~pg_cluster~ and ~cluster_name~ labels are ~namespace:cluster~; ~exp_type~ i
 Roll out the operator feature gate before reconciling app Kustomizations. Adding collectors changes the Postgres and pgBouncer pod templates; plan for rolling replacements and possible connection interruptions.
 After reconciliation, check collector readiness and Prometheus targets on port 9187. Existing exporter warnings remain in Events until they expire; verify that their counts stop increasing.
 
+* Backups
+pgBackRest sends WAL and scheduled backups only to Ceph RGW (~repo1~). Restores also use ~repo1~. No new backups are sent to Cloudflare R2; the existing bucket is not deleted by this configuration.
+
 * Deploying new cluster
 The Kustomization will build the new cluster with ~spec.dataSource~ in the definition, which will try to restore the cluster from backup. If there is no backup, it will keep failing forever. To fix this, add this patch to the app ks:
 #+begin_src yaml
