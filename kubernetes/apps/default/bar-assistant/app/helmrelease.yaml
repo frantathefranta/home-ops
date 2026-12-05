@@ -49,7 +49,7 @@ spec:
           bar-assistant:
             image:
               repository: barassistant/server
-              tag: 6.14.0@sha256:0a1f1588eaaef8269a11343d0d5f8ee45863e65265bb2f5d9e6db04e6861cad6
+              tag: 6.15.0@sha256:b1d5e059615a97ec61874800fffd4a50c198e88a4bdd775f6178c5fc8fb9cf52
             env:
               BASE_URL: https://bar.franta.us
               APP_URL: https://bar.franta.us/bar
