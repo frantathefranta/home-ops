@@ -5,7 +5,7 @@ Hermes runs in `ai`. The `hermes` PVC holds profiles, Codex OAuth credentials, s
 ## Before reconciliation
 
 - In Kanidm, provision `hermes_admins` and add only users who should have access to the agent's shell. The operator creates the OAuth client credentials in `ai`.
-- In Akeyless, create `/hermes` with the `FORGEJO_TOKEN` field. Use a dedicated Forgejo account and only grant it access to repos Hermes should work on. The Secret is required for pod startup.
+- In Akeyless, create `/hermes` with the `FORGEJO_TOKEN` field. The Secret is required for pod startup.
 
 ## First sign-in
 
@@ -17,13 +17,10 @@ kubectl -n ai exec -it deploy/hermes -c app -- hermes model
 
 Choose **ChatGPT or Codex Subscription** and complete device-code OAuth. The Codex login is distinct from the Kanidm login used to access [chat](https://hermes.franta.us) and the [dashboard](https://hermes-dash.franta.us). Check both routes from the internal network and verify that an account outside `hermes_admins` cannot sign in.
 
-## Forgejo workspace
+## Forgejo access
 
-Use an HTTPS clone URL with the dedicated account's username, not its token:
+Use a dedicated Forgejo account with **Write**, not Admin, on the intended repositories. Create a token restricted to those repositories with `write:repository` for opening PRs. In each repository's **Settings → Branches**, disable direct pushes to `main` and any other protected branch. Restrict merging to maintainers if the bot should only open PRs.
 
-```sh
-cd /opt/data/workspace
-git clone 'https://<forgejo-bot-user>@git.franta.us/<owner>/<repo>.git'
-```
+GitOps only mounts the token read-only at `/mnt/secrets/forges/forgejo/git.franta.us`. It does not configure Git authentication, install `tea`, or add a Forge Toolkit dependency. Configure your chosen Git and PR clients separately to use the same token; plain Git does not discover it automatically. Keep the token out of remote URLs, session prompts, and the PVC.
 
-The Git helper only supplies the token for `https://git.franta.us` and does not save it to the checkout. The pod still has access to the mounted token, so its permissions are the boundary on what the agent can do in Forgejo.
+On a test repo, verify that the bot can push a feature branch and open a PR, and that Forgejo rejects a direct push to the protected branch.

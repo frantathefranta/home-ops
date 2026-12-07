@@ -72,7 +72,6 @@ spec:
               HERMES_HOME: /opt/data
               HERMES_WRITE_SAFE_ROOT: /opt/data
               HOME: /opt/data
-              GIT_CONFIG_SYSTEM: /etc/hermes/gitconfig
             probes:
               # Check that the gateway's actual scheduler is still ticking.
               liveness:
@@ -141,12 +140,6 @@ spec:
             app:
               - path: /etc/hermes/config.yaml
                 subPath: config.yaml
-                readOnly: true
-              - path: /etc/hermes/gitconfig
-                subPath: gitconfig
-                readOnly: true
-              - path: /etc/hermes/forgejo-credential.sh
-                subPath: forgejo-credential.sh
                 readOnly: true
       forgejo-token:
         type: secret

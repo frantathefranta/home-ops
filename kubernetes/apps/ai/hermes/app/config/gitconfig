@@ -1,3 +1,0 @@
-[credential "https://git.franta.us"]
-    helper =
-    helper = !/bin/sh /etc/hermes/forgejo-credential.sh

@@ -11,8 +11,6 @@ configMapGenerator:
   - name: hermes-config
     files:
       - ./config/config.yaml
-      - ./config/gitconfig
-      - ./config/forgejo-credential.sh
 generatorOptions:
   disableNameSuffixHash: true
   annotations:
