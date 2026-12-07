@@ -1,0 +1,33 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kaniop.rs/kanidmoauth2client_v1beta1.json
+apiVersion: kaniop.rs/v1beta1
+kind: KanidmOAuth2Client
+metadata:
+  name: hermes
+spec:
+  kanidmRef:
+    name: sso
+    namespace: security
+  displayname: Hermes
+  origin: https://hermes.franta.us/
+  redirectUrl:
+    - https://hermes.franta.us/api/auth/oidc/callback
+    - https://hermes.franta.us/auth/callback
+    - https://hermes-dash.franta.us/auth/callback
+  # Signing in grants access to an agent with a shell; do not use a general group.
+  scopeMap:
+    - group: hermes_admins@sso.franta.us
+      scopes:
+        - openid
+        - profile
+        - email
+  claimMap:
+    - name: hermes_access
+      valuesMap:
+        - group: hermes_admins@sso.franta.us
+          values:
+            - admin
+      joinStrategy: csv
+  preferShortUsername: true
+  strictRedirectUrl: true
+  disableConsentPrompt: true
