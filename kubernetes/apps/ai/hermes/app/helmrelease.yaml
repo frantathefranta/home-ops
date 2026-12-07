@@ -72,6 +72,13 @@ spec:
               HERMES_HOME: /opt/data
               HERMES_WRITE_SAFE_ROOT: /opt/data
               HOME: /opt/data
+              PATH: /opt/data/shared/bin:/opt/data/.local/bin:/opt/data/.local/share/mise/shims:/opt/mise:/opt/hermes/.venv/bin:/opt/hermes/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+              # Named profiles change HOME in terminal sessions; keep mise shared.
+              MISE_CACHE_DIR: /opt/data/.cache/mise
+              MISE_CONFIG_DIR: /opt/data/.config/mise
+              MISE_CONFIG_FILE: /opt/data/shared/mise.toml
+              MISE_DATA_DIR: /opt/data/.local/share/mise
+              MISE_STATE_DIR: /opt/data/.local/state/mise
             probes:
               # Check that the gateway's actual scheduler is still ticking.
               liveness:
@@ -148,6 +155,15 @@ spec:
           hermes:
             app:
               - path: /mnt/secrets/forges/forgejo
+                readOnly: true
+      mise:
+        type: image
+        image: ghcr.io/jdx/mise:2026.12.5@sha256:afb28a46627138fce24ecdb91bf0747ace1f2b23285c2fa3a4d1c2d537036b50
+        advancedMounts:
+          hermes:
+            app:
+              - path: /opt/mise
+                subPath: usr/local/bin
                 readOnly: true
       run:
         type: emptyDir

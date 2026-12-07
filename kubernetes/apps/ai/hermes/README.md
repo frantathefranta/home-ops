@@ -17,6 +17,10 @@ kubectl -n ai exec -it deploy/hermes -c app -- hermes model
 
 Choose **ChatGPT or Codex Subscription** and complete device-code OAuth. The Codex login is distinct from the Kanidm login used to access [chat](https://hermes.franta.us) and the [dashboard](https://hermes-dash.franta.us). Check both routes from the internal network and verify that an account outside `hermes_admins` cannot sign in.
 
+## Shared tools
+
+The pod mounts the mise binary at `/opt/mise` and exposes its shims to every profile. Manage tool versions in `/opt/data/shared/mise.toml` on the PVC and run `mise install` from the Hermes container. Installed tools, cache, and state stay on the PVC even when a terminal session switches profile `HOME`. The deployment does not seed a tool list.
+
 ## Forgejo access
 
 Use a dedicated Forgejo account with **Write**, not Admin, on the intended repositories. Create a token restricted to those repositories with `write:repository` for opening PRs. In each repository's **Settings → Branches**, disable direct pushes to `main` and any other protected branch. Restrict merging to maintainers if the bot should only open PRs.
