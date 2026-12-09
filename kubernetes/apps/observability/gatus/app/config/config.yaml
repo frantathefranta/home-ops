@@ -38,7 +38,7 @@ endpoints:
   - <<: *http-check
     name: Plex
     group: Plex
-    url: https://plex.franta.us/identity
+    url: http://plex.franta.us:32400/identity
   - &tcp-check
     <<: *http-check
     name: Cloudflare IPv4
