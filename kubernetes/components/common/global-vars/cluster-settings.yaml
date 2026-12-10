@@ -8,3 +8,4 @@ data:
   TIMEZONE: "America/Detroit"
   CLUSTER_CIDR: "10.69.0.0/16"
   NODE_CIDR: "10.33.40.0/24"
+  NAS_IP: nfs.infra.franta.us
