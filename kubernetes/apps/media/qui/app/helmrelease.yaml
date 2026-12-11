@@ -26,10 +26,6 @@ spec:
             image:
               repository: ghcr.io/autobrr/qui
               tag: v1.37.0@sha256:73e662791712a01dd1f7565b21792a406e3478f7257937e9e0bb110614cc4075
-            env:
-              TZ: America/Detroit
-              QUI__HOST: 0.0.0.0
-              QUI__PORT: &port 7476
             probes:
               liveness: &probe
                 enabled: true
@@ -37,15 +33,16 @@ spec:
                 spec: &probeSpec
                   httpGet:
                     path: /health
-                    port: *port
+                    port: &port 7476
                   periodSeconds: 30
                   timeoutSeconds: 5
-                  failureThreshold: 3
               readiness:
                 <<: *probe
                 spec:
-                  <<: *probeSpec
-                  periodSeconds: 10
+                  httpGet:
+                    path: /health
+                    port: *port
+                  timeoutSeconds: 5
               startup:
                 <<: *probe
                 spec:
@@ -65,12 +62,8 @@ spec:
     persistence:
       config:
         existingClaim: *app
-        globalMounts:
-          - path: /config
       tmp:
         type: emptyDir
-        globalMounts:
-          - path: /tmp
     route:
       app:
         hostnames:
