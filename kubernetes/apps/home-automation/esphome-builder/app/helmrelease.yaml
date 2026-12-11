@@ -1,0 +1,80 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: esphome-builder
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: esphome-builder
+  interval: 30m
+  values:
+    controllers:
+      esphome-builder:
+        pod:
+          nodeSelector:
+            kubernetes.io/hostname: talos-g3-mini
+          tolerations:
+            - key: special
+              operator: Exists
+              effect: NoSchedule
+          securityContext:
+            fsGroup: 568
+            fsGroupChangePolicy: OnRootMismatch
+            runAsGroup: 568
+            runAsNonRoot: true
+            runAsUser: 568
+        containers:
+          app:
+            image:
+              repository: ghcr.io/esphome/esphome
+              tag: 2026.11.3@sha256:8a5dce607bbb74329710d272a093a77f4259cd5c57a072e59241f1239454f58f
+            env:
+              HOME: /cache
+            probes:
+              liveness: &probes
+                enabled: true
+                type: HTTP
+                path: /version
+                spec: &probeSpec
+                  periodSeconds: 15
+                  timeoutSeconds: 5
+              readiness: *probes
+              startup:
+                <<: *probes
+                spec:
+                  <<: *probeSpec
+                  failureThreshold: 30
+                  periodSeconds: 5
+            resources:
+              requests:
+                cpu: 100m
+                memory: 256Mi
+              limits:
+                memory: 4Gi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - ALL
+    persistence:
+      config:
+        existingClaim: esphome-builder
+      cache:
+        type: emptyDir
+      build:
+        type: emptyDir
+    route:
+      app:
+        hostnames:
+          - esphome-builder.franta.us
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
+    service:
+      app:
+        ports:
+          http:
+            port: 6052

@@ -8,5 +8,6 @@ resources:
   - ./zigbee2mqtt/ks.yaml
   - ./zwave-js-ui/ks.yaml
   - ./mosquitto/ks.yaml
+  - ./esphome-builder/ks.yaml
 components:
   - ../../components/common
