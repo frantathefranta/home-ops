@@ -11,12 +11,12 @@ spec:
         - actinium.infra.franta.us:9100
         - thorium.infra.franta.us:9100
         - protactinium.infra.franta.us:9100
-        - hass.franta.us:9100 # Home Assistant
         - nix-bastion.infra.franta.us:9100
         - hydrogen.infra.franta.us:9100
         - nixos-firewall.infra.franta.us:9100
         - qotom.infra.franta.us:9100
         - ytterbium-40g.infra.franta.us:9100
+        - neon.infra.franta.us:9100
   metricsPath: /metrics
   relabelings:
     - action: replace
@@ -109,7 +109,7 @@ spec:
     - targets:
         - nix-bastion.infra.franta.us:4243
         - hydrogen.infra.franta.us:4243
-        # - nixos-firewall.infra.franta.us:4243
+        - nixos-firewall.infra.franta.us:4243
         - qotom.infra.franta.us:4243
         - ytterbium-40g.infra.franta.us:4243
         - neon.infra.franta.us:4243
