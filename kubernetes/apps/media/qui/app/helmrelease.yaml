@@ -12,6 +12,8 @@ spec:
   values:
     controllers:
       qui:
+        annotations:
+          reloader.stakater.com/auto: "true"
         pod:
           securityContext:
             runAsNonRoot: true
@@ -19,12 +21,25 @@ spec:
             runAsGroup: 1003
             fsGroup: 1003
             fsGroupChangePolicy: OnRootMismatch
+            supplementalGroups: [10000]
             seccompProfile: {type: RuntimeDefault}
         containers:
           app:
             image:
               repository: ghcr.io/autobrr/qui
               tag: v1.37.0@sha256:73e662791712a01dd1f7565b21792a406e3478f7257937e9e0bb110614cc4075
+            env:
+              QUI__METRICS_ENABLED: "true"
+              QUI__METRICS_HOST: 0.0.0.0
+              QUI__OIDC_ENABLED: "true"
+              QUI__OIDC_ISSUER: https://sso.franta.us/oauth2/openid/qui
+              QUI__OIDC_CLIENT_ID: *app
+              QUI__OIDC_CLIENT_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: qui-kanidm-oauth2-credentials
+                    key: CLIENT_SECRET
+              QUI__OIDC_REDIRECT_URL: https://qui.franta.us/api/auth/oidc/callback
             probes:
               liveness: &probe
                 enabled: true
@@ -61,6 +76,10 @@ spec:
     persistence:
       config:
         existingClaim: *app
+      music:
+        type: nfs
+        server: ${NAS_IP}
+        path: /emc1/music
       tmp:
         type: emptyDir
     route:
@@ -76,3 +95,9 @@ spec:
         ports:
           http:
             port: *port
+          metrics:
+            port: 9074
+    serviceMonitor:
+      app:
+        endpoints:
+          - port: metrics
