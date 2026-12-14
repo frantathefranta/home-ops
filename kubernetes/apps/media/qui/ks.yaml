@@ -10,6 +10,17 @@ spec:
   dependsOn:
     - name: rook-ceph-cluster
       namespace: rook-ceph-external
+    - name: kanidm-provision
+      namespace: security
+  healthChecks:
+    - apiVersion: kaniop.rs/v1beta1
+      kind: KanidmOAuth2Client
+      name: *app
+      namespace: media
+  healthCheckExprs:
+    - apiVersion: kaniop.rs/v1beta1
+      kind: KanidmOAuth2Client
+      current: status.ready
   interval: 1h
   path: ./kubernetes/apps/media/qui/app
   prune: true
