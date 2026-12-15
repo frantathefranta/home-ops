@@ -10,6 +10,8 @@ spec:
   dependsOn:
     - name: gateway-api
       namespace: kube-system
+    - name: intel-gpu-resource-driver
+      namespace: kube-system
     - name: rook-ceph-cluster
       namespace: rook-ceph-external
   interval: 1h

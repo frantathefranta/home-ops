@@ -19,6 +19,9 @@ spec:
             - key: special
               operator: Exists
               effect: NoSchedule
+          resourceClaims:
+            - name: gpu
+              resourceClaimTemplateName: frigate-gpu
         containers:
           app:
             image:
@@ -35,6 +38,8 @@ spec:
                   initialDelaySeconds: 120
               readiness: *probes
             resources:
+              claims:
+                - name: gpu
               requests:
                 cpu: 250m
                 memory: 1Gi
