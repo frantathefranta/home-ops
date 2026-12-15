@@ -1,0 +1,89 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app frigate
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: *app
+  interval: 30m
+  values:
+    controllers:
+      frigate:
+        pod:
+          nodeSelector:
+            kubernetes.io/hostname: talos-g3-mini
+          tolerations:
+            - key: special
+              operator: Exists
+              effect: NoSchedule
+        containers:
+          app:
+            image:
+              repository: ghcr.io/blakeblackshear/frigate
+              tag: 0.18.4@sha256:8fb6d291e58e6ace8bf597a88090b54a4227f01f52573f3c7aec421e3de9821b
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/version
+                    port: &port 5000
+                  initialDelaySeconds: 120
+              readiness: *probes
+            resources:
+              requests:
+                cpu: 250m
+                memory: 1Gi
+              limits:
+                memory: 4Gi
+            securityContext:
+              allowPrivilegeEscalation: false
+    persistence:
+      config:
+        existingClaim: *app
+        advancedMounts:
+          frigate:
+            app:
+              - path: /config
+      media:
+        existingClaim: frigate-recordings
+        advancedMounts:
+          frigate:
+            app:
+              - path: /media/frigate
+      cache:
+        type: emptyDir
+        sizeLimit: 2Gi
+        advancedMounts:
+          frigate:
+            app:
+              - path: /tmp/cache
+      shm:
+        type: emptyDir
+        medium: Memory
+        sizeLimit: 512Mi
+        advancedMounts:
+          frigate:
+            app:
+              - path: /dev/shm
+    route:
+      app:
+        # Port 5000 has no Frigate login; keep this route on the internal gateway.
+        hostnames:
+          - frigate.franta.us
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: app
+    service:
+      app:
+        ports:
+          http:
+            port: *port
