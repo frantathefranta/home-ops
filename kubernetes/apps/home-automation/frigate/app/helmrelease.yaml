@@ -1,0 +1,125 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app frigate
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: *app
+  interval: 30m
+  values:
+    controllers:
+      frigate:
+        replicas: 1
+        strategy: Recreate
+        pod:
+          automountServiceAccountToken: false
+        initContainers:
+          bootstrap:
+            image: &image
+              repository: ghcr.io/blakeblackshear/frigate
+              tag: 0.18.4@sha256:8fb6d291e58e6ace8bf597a88090b54a4227f01f52573f3c7aec421e3de9821b
+            command:
+              - /bin/sh
+              - -ec
+              - |
+                # Never overwrite the camera configuration saved through the UI.
+                if [ ! -e /config/config.yml ] && [ ! -e /config/config.yaml ]; then
+                  install -m 0600 /bootstrap/config.yml /config/config.yml
+                fi
+            securityContext: &security
+              allowPrivilegeEscalation: false
+        containers:
+          app:
+            image: *image
+            probes:
+              readiness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  exec: &check
+                    command:
+                      - curl
+                      - --fail
+                      - --silent
+                      - --show-error
+                      - --max-time
+                      - "3"
+                      - http://127.0.0.1:5000/api/version
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              liveness: *probe
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  exec: *check
+                  periodSeconds: 5
+                  timeoutSeconds: 5
+                  failureThreshold: 36
+            resources:
+              requests:
+                cpu: 250m
+                memory: 1Gi
+              limits:
+                memory: 4Gi
+            securityContext: *security
+    persistence:
+      bootstrap:
+        type: configMap
+        name: frigate-bootstrap
+        advancedMounts:
+          frigate:
+            bootstrap:
+              - path: /bootstrap
+                readOnly: true
+      config:
+        existingClaim: *app
+        advancedMounts:
+          frigate:
+            bootstrap:
+              - path: /config
+            app:
+              - path: /config
+      media:
+        existingClaim: frigate-recordings
+        advancedMounts:
+          frigate:
+            app:
+              - path: /media/frigate
+      cache:
+        type: emptyDir
+        sizeLimit: 2Gi
+        advancedMounts:
+          frigate:
+            app:
+              - path: /tmp/cache
+      shm:
+        type: emptyDir
+        medium: Memory
+        sizeLimit: 512Mi
+        advancedMounts:
+          frigate:
+            app:
+              - path: /dev/shm
+    route:
+      app:
+        hostnames:
+          - frigate.franta.us
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - name: *app
+                port: &port 8971
+    service:
+      app:
+        controller: *app
+        ports:
+          http:
+            port: *port

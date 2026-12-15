@@ -1,0 +1,14 @@
+---
+version: "0.18-0"
+auth:
+  enabled: true
+  cookie_secure: true
+# TLS terminates at Envoy; the service still uses Frigate's authenticated port.
+tls:
+  enabled: false
+networking:
+  listen:
+    internal: "127.0.0.1:5000"
+mqtt:
+  enabled: false
+cameras: {}
