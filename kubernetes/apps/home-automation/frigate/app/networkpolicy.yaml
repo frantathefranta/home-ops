@@ -11,7 +11,7 @@ spec:
   policyTypes:
     - Ingress
   ingress:
-    # Kubernetes allows kubelet probes from the local node; do not allow port 5000 from other pods.
+    # Only the internal gateway may reach the unauthenticated UI from another pod.
     - from:
         - namespaceSelector:
             matchLabels:
@@ -21,4 +21,4 @@ spec:
               gateway.networking.k8s.io/gateway-name: envoy-internal
       ports:
         - protocol: TCP
-          port: 8971
+          port: 5000

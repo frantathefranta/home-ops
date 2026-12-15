@@ -6,6 +6,4 @@ resources:
   - ./ocirepository.yaml
   - ./helmrelease.yaml
   - ./pvc.yaml
-  - ./certificate.yaml
-  - ./backendtlspolicy.yaml
   - ./networkpolicy.yaml
