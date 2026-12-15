@@ -9,8 +9,6 @@ spec:
   components:
     - ../../../../components/kopiur
   dependsOn:
-    - name: external-secrets
-      namespace: external-secrets
     - name: envoy-gateway-gateway
       namespace: network
     - name: kanidm-provision
