@@ -13,6 +13,8 @@ spec:
       namespace: external-secrets
     - name: envoy-gateway-gateway
       namespace: network
+    - name: kanidm-provision
+      namespace: security
     - name: kopiur-repository
       namespace: storage
     - name: rook-ceph-cluster
@@ -29,6 +31,14 @@ spec:
       kind: HelmRelease
       name: *app
       namespace: default
+    - apiVersion: kaniop.rs/v1beta1
+      kind: KanidmOAuth2Client
+      name: *app
+      namespace: default
+  healthCheckExprs:
+    - apiVersion: kaniop.rs/v1beta1
+      kind: KanidmOAuth2Client
+      current: status.ready
   postBuild:
     substitute:
       APP: *app

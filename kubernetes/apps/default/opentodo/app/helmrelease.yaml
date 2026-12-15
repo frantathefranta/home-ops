@@ -18,6 +18,19 @@ spec:
       OPENTODO_ALLOW_SIGNUP: "false"
       OPENTODO_MCP: "true"
       OPENTODO_MCP_WRITES: "false"
+      OPENTODO_OIDC_DISPLAY_NAME: Kanidm
+      OPENTODO_OIDC_ISSUER: https://sso.franta.us/oauth2/openid/opentodo
+    extraEnv:
+      - name: OPENTODO_OIDC_CLIENT_ID
+        valueFrom:
+          secretKeyRef:
+            name: opentodo-kanidm-oauth2-credentials
+            key: CLIENT_ID
+      - name: OPENTODO_OIDC_CLIENT_SECRET
+        valueFrom:
+          secretKeyRef:
+            name: opentodo-kanidm-oauth2-credentials
+            key: CLIENT_SECRET
     setupToken:
       generate: false
       existingSecret: opentodo-setup-token
