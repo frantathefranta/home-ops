@@ -8,6 +8,10 @@ spec:
   components:
     - ../../../../components/kopiur
   dependsOn:
+    - name: cert-manager-issuers
+      namespace: cert-manager
+    - name: gateway-api
+      namespace: kube-system
     - name: rook-ceph-cluster
       namespace: rook-ceph-external
   interval: 1h

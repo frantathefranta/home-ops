@@ -14,85 +14,57 @@ spec:
       frigate:
         replicas: 1
         strategy: Recreate
+        annotations:
+          secret.reloader.stakater.com/reload: &tls-secret frigate-franta-us-tls
         pod:
           automountServiceAccountToken: false
-        initContainers:
-          bootstrap:
-            image: &image
-              repository: ghcr.io/blakeblackshear/frigate
-              tag: 0.18.4@sha256:8fb6d291e58e6ace8bf597a88090b54a4227f01f52573f3c7aec421e3de9821b
-            command:
-              - python3
-              - -c
-              - |
-                import os
-                from pathlib import Path
-
-                path = Path("/config/config.yml")
-                if path.exists() or path.with_suffix(".yaml").exists():
-                    raise SystemExit(0)
-
-                from frigate.config.config import DEFAULT_CONFIG
-                from ruamel.yaml import YAML
-
-                yaml = YAML()
-                config = yaml.load(DEFAULT_CONFIG)
-                # Envoy terminates TLS; Frigate still authenticates on port 8971.
-                config["auth"] = {"enabled": True, "cookie_secure": True}
-                config["tls"] = {"enabled": False}
-                config["networking"] = {"listen": {"internal": "127.0.0.1:5000"}}
-                os.umask(0o077)
-                tmp = path.with_suffix(".tmp")
-                with tmp.open("w") as stream:
-                    yaml.dump(config, stream)
-                tmp.replace(path)
-            securityContext: &security
-              allowPrivilegeEscalation: false
         containers:
           app:
-            image: *image
+            image:
+              repository: ghcr.io/blakeblackshear/frigate
+              tag: 0.18.4@sha256:8fb6d291e58e6ace8bf597a88090b54a4227f01f52573f3c7aec421e3de9821b
             probes:
-              readiness: &probe
+              liveness: &probes
                 enabled: true
                 custom: true
                 spec:
-                  exec: &check
-                    command:
-                      - curl
-                      - --fail
-                      - --silent
-                      - --show-error
-                      - --max-time
-                      - "3"
-                      - http://127.0.0.1:5000/api/version
+                  httpGet:
+                    path: /api/version
+                    port: 5000
+                  initialDelaySeconds: 120
                   periodSeconds: 10
-                  timeoutSeconds: 5
+                  timeoutSeconds: 1
                   failureThreshold: 3
-              liveness: *probe
-              startup:
-                enabled: true
-                custom: true
-                spec:
-                  exec: *check
-                  periodSeconds: 5
-                  timeoutSeconds: 5
-                  failureThreshold: 36
+              readiness: *probes
             resources:
               requests:
                 cpu: 250m
                 memory: 1Gi
               limits:
                 memory: 4Gi
-            securityContext: *security
+            securityContext:
+              allowPrivilegeEscalation: false
     persistence:
       config:
         existingClaim: *app
         advancedMounts:
           frigate:
-            bootstrap:
-              - path: /config
             app:
               - path: /config
+      tls:
+        type: secret
+        name: *tls-secret
+        defaultMode: 0400
+        items:
+          - key: tls.crt
+            path: fullchain.pem
+          - key: tls.key
+            path: privkey.pem
+        advancedMounts:
+          frigate:
+            app:
+              - path: /etc/letsencrypt/live/frigate
+                readOnly: true
       media:
         existingClaim: frigate-recordings
         advancedMounts:
@@ -125,10 +97,10 @@ spec:
         rules:
           - backendRefs:
               - name: *app
-                port: &port 8971
+                port: &ui-port 8971
     service:
       app:
         controller: *app
         ports:
-          http:
-            port: *port
+          https:
+            port: *ui-port
