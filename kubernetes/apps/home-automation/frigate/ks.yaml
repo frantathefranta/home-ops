@@ -14,6 +14,23 @@ spec:
       namespace: rook-ceph-external
   interval: 1h
   path: ./kubernetes/apps/home-automation/frigate/app
+  patches:
+    - target:
+        group: kopiur.home-operations.com
+        kind: SnapshotPolicy
+      patch: |-
+        - op: add
+          path: /spec/files
+          value:
+            # An explicit list replaces Kopiur's defaults; preserve those exclusions.
+            ignoreRules:
+              - /lost+found
+              - System Volume Information
+              - $RECYCLE.BIN
+              - '@eaDir'
+              - .snapshot
+              # Frigate regenerates this session-signing key if missing.
+              - /.jwt_secret
   postBuild:
     substitute:
       APP: *app
