@@ -17,7 +17,7 @@ spec:
       OPENTODO_BASE_URL: https://opentodo.franta.us
       OPENTODO_ALLOW_SIGNUP: "false"
       OPENTODO_MCP: "true"
-      OPENTODO_MCP_WRITES: "false"
+      OPENTODO_MCP_WRITES: "true"
       OPENTODO_OIDC_DISPLAY_NAME: Kanidm
       OPENTODO_OIDC_ISSUER: https://sso.franta.us/oauth2/openid/opentodo
       OPENTODO_OIDC_SSO_ONLY: "true"
