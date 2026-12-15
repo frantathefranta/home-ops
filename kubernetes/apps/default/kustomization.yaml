@@ -9,6 +9,7 @@ resources:
   - ./idrac-fan-control/ks.yaml
   - ./lubelog/ks.yaml
   - ./miniflux/ks.yaml
+  - ./opentodo/ks.yaml
   - ./paperless/ks.yaml
   - ./smtp-relay/ks.yaml
   - ./syncthing/ks.yaml

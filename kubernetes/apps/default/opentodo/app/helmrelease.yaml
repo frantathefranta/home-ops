@@ -1,0 +1,33 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: opentodo
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: opentodo
+  install:
+    remediation:
+      retries: 3
+  values:
+    env:
+      OPENTODO_BASE_URL: https://opentodo.franta.us
+      OPENTODO_ALLOW_SIGNUP: "false"
+      OPENTODO_MCP: "true"
+      OPENTODO_MCP_WRITES: "false"
+    setupToken:
+      generate: false
+      existingSecret: opentodo-setup-token
+    persistence:
+      existingClaim: opentodo
+    httpRoute:
+      enabled: true
+      hostnames:
+        - opentodo.franta.us
+      parentRefs:
+        - name: envoy-internal
+          namespace: network
+          sectionName: https
