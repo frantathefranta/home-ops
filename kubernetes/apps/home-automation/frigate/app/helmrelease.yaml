@@ -12,11 +12,13 @@ spec:
   values:
     controllers:
       frigate:
-        replicas: 1
-        strategy: Recreate
-
         pod:
-          automountServiceAccountToken: false
+          nodeSelector:
+            kubernetes.io/hostname: talos-g3-mini
+          tolerations:
+            - key: special
+              operator: Exists
+              effect: NoSchedule
         containers:
           app:
             image:
@@ -31,9 +33,6 @@ spec:
                     path: /api/version
                     port: &port 5000
                   initialDelaySeconds: 120
-                  periodSeconds: 10
-                  timeoutSeconds: 1
-                  failureThreshold: 3
               readiness: *probes
             resources:
               requests:
@@ -50,7 +49,6 @@ spec:
           frigate:
             app:
               - path: /config
-
       media:
         existingClaim: frigate-recordings
         advancedMounts:
@@ -83,11 +81,9 @@ spec:
             sectionName: https
         rules:
           - backendRefs:
-              - name: *app
-                port: *port
+              - identifier: app
     service:
       app:
-        controller: *app
         ports:
           http:
             port: *port
