@@ -77,7 +77,6 @@ spec:
               - path: /dev/shm
     route:
       app:
-        # Port 5000 has no Frigate login; keep this route on the internal gateway.
         hostnames:
           - frigate.franta.us
         parentRefs:
@@ -87,8 +86,42 @@ spec:
         rules:
           - backendRefs:
               - identifier: app
+                port: http
     service:
       app:
+        forceRename: *app
         ports:
           http:
+            port: 8971
+          integration:
             port: *port
+      streams:
+        type: LoadBalancer
+        externalTrafficPolicy: Local
+        annotations:
+          external-dns.kubernetes.io/hostname: frigate-streams.franta.us
+        ports:
+          rtsp:
+            port: 8554
+          webrtc-tcp:
+            port: 8555
+          webrtc-udp:
+            port: 8555
+            protocol: UDP
+    networkpolicies:
+      streams:
+        type: cilium
+        ingress:
+          # The cluster's default ingress policy allows only cluster sources.
+          # Match the internal Envoy LAN/VPN ranges, for stream ports only.
+          - fromCIDRSet:
+              - cidr: 10.0.0.0/8
+              - cidr: 2600:1702:6630:3fe0::/60
+            toPorts:
+              - ports:
+                  - port: "8554"
+                    protocol: TCP
+                  - port: "8555"
+                    protocol: TCP
+                  - port: "8555"
+                    protocol: UDP
