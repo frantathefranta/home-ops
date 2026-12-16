@@ -6,12 +6,17 @@ metadata:
   name: &app frigate
 spec:
   components:
+    - ../../../../components/envoy-gateway-oidc
     - ../../../../components/kopiur
   dependsOn:
-    - name: gateway-api
-      namespace: kube-system
+    - name: envoy-gateway-gateway
+      namespace: network
+    - name: external-secrets
+      namespace: external-secrets
     - name: intel-gpu-resource-driver
       namespace: kube-system
+    - name: kanidm-instance
+      namespace: security
     - name: rook-ceph-cluster
       namespace: rook-ceph-external
   interval: 1h
