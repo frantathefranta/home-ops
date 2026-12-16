@@ -21,14 +21,6 @@ spec:
       namespace: rook-ceph-external
   interval: 1h
   path: ./kubernetes/apps/home-automation/frigate/app
-  patches:
-    - target:
-        group: kaniop.rs
-        kind: KanidmOAuth2Client
-      patch: |-
-        - op: replace
-          path: /spec/scopeMap/0/group
-          value: frigate_admins@sso.franta.us
   postBuild:
     substitute:
       APP: *app
