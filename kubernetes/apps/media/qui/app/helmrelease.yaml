@@ -84,6 +84,10 @@ spec:
         type: nfs
         server: ${NAS_IP}
         path: /emc1/media
+      jeopardy:
+        type: nfs
+        server: ${NAS_IP}
+        path: /emc1/jeopardy
       tmp:
         type: emptyDir
     route:
