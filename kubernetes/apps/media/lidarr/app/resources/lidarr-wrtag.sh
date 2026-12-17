@@ -20,7 +20,7 @@ if [[ -z "$${ALBUM_DIR}" || "$${ALBUM_DIR}" == "." ]]; then
 fi
 
 # Lidarr's "Import Extra Files" functionality doesn't work currently: https://github.com/lidarr/Lidarr/issues/484
-# This is a workaround for origin.yaml file that gets generated in transmission-music
+# This is a workaround for origin.yaml file that gets generated in qbittorrent-music
 echo "[lidarr-wrtag] Searching for origin.yaml with hash $${lidarr_download_id:-}"
 ORIGIN_SRC="$(grep -irl "$${lidarr_download_id:-}" /music/downloads/lidarr/*/origin.yaml 2>/dev/null | head -1 || true)"
 if [[ -n "$${ORIGIN_SRC}" ]]; then

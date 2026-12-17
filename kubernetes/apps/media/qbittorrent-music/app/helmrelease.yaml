@@ -87,23 +87,6 @@ spec:
               limits:
                 memory: 2Gi
             securityContext: *securityContext
-          nemorosa:
-            image:
-              repository: ghcr.io/kyokomiki/nemorosa
-              tag: 0.5.1@sha256:cc0f7be1dd92277d2f6c82d96e8d772bb73ead75b79590fc51f32430ddeae9d4
-            args:
-              - --server
-              - --config
-              - /etc/nemorosa/config.yml
-            env:
-              TZ: America/Detroit
-            resources:
-              requests:
-                cpu: 50m
-                memory: 100Mi
-              limits:
-                memory: 512Mi
-            securityContext: *securityContext
     externalSecrets:
       secret:
         secretStoreRef: &secretStoreRef
@@ -116,50 +99,11 @@ spec:
               RED_API_KEY: '{{ .RED_API_KEY }}'
               OPS_API_KEY: '{{ .OPS_API_KEY }}'
               WRTAG_API_KEY: '{{ .WRTAG_API_KEY }}'
-              NEMOROSA_API_KEY: '{{ .NEMOROSA_API_KEY }}'
         dataFrom:
           - extract:
               key: /varroa
           - extract:
               key: /wrtag
-          - extract:
-              key: /nemorosa
-      nemorosa:
-        secretStoreRef: *secretStoreRef
-        refreshInterval: 15m
-        target:
-          template:
-            data:
-              config.yml: |
-                global:
-                  loglevel: debug
-                  check_trackers:
-                    - "flacsfor.me"
-                    - "home.opsfet.ch"
-
-                linking:
-                  enable_linking: true
-                  link_dirs:
-                    - "/music/downloads/nemorosa-qbittorrent"
-
-                server:
-                  host: "127.0.0.1"
-                  api_key: "{{ .NEMOROSA_API_KEY }}"
-
-                downloader:
-                  - type: "qbittorrent"
-                    url: "http://127.0.0.1:8080"
-
-                target_site:
-                  - server: "https://redacted.sh"
-                    api_key: "{{ .RED_API_KEY }}"
-                  - server: "https://orpheus.network"
-                    api_key: "{{ .OPS_API_KEY }}"
-        dataFrom:
-          - extract:
-              key: /nemorosa
-          - extract:
-              key: /varroa
     networkpolicies:
       allow-ingress:
         type: cilium
@@ -207,22 +151,6 @@ spec:
           qbittorrent-music:
             app:
               - path: /music
-            nemorosa:
-              - path: /music
-      nemorosa:
-        existingClaim: qbittorrent-music-nemorosa
-        advancedMounts:
-          qbittorrent-music:
-            nemorosa:
-              - path: /app/data
-      nemorosa-config:
-        type: secret
-        name: qbittorrent-music-nemorosa
-        advancedMounts:
-          qbittorrent-music:
-            nemorosa:
-              - path: /etc/nemorosa
-                readOnly: true
       scripts:
         type: configMap
         name: qbittorrent-music-scripts
