@@ -20,21 +20,29 @@ spec:
         containers:
           app:
             image:
-              repository: ghcr.io/philmichel/pinchflat
-              tag: 1.4.3@sha256:e0e0661e7b4248244e9b98d840ec5a0aa302d15636e28530feb2554322da47a3
+              repository: ghcr.io/thebadfella/pinchflat-ngx
+              tag: 2026.12.0@sha256:1f4d907c933999f02c4c68d8ab99131a9c8e4a95a546a464fbf05f94402fb4ce
             env:
               TZ: America/Detroit
-              TZ_DATA_DIR: /tmp/elixir_tz_data
-              PORT: &port 80
-              ENABLE_PROMETHEUS: true
+              ENABLE_PROMETHEUS: "true"
             probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthcheck
+                    port: 8945
+                  failureThreshold: 30
+                  periodSeconds: 5
+                  timeoutSeconds: 1
               liveness: &probes
                 enabled: true
                 custom: true
                 spec:
                   httpGet:
                     path: /healthcheck
-                    port: *port
+                    port: 8945
                   initialDelaySeconds: 0
                   periodSeconds: 10
                   timeoutSeconds: 1
@@ -63,7 +71,7 @@ spec:
         controller: *app
         ports:
           http:
-            port: *port
+            port: 8945
     serviceMonitor:
       app:
         serviceName: *app
@@ -84,17 +92,13 @@ spec:
         rules:
           - backendRefs:
               - name: *app
-                port: *port
+                port: 8945
 
     persistence:
       config:
         existingClaim: *app
       tmp:
         type: emptyDir
-      yt-dlp:
-        type: emptyDir
-        globalMounts:
-          - path: /etc/yt-dlp
       downloads:
         type: nfs
         server: ${NAS_IP}
