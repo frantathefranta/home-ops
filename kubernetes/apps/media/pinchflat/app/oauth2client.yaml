@@ -19,3 +19,4 @@ spec:
         - profile
         - email
   preferShortUsername: true
+  jwtLegacyCryptoEnable: true

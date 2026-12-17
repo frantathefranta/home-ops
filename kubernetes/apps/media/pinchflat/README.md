@@ -17,3 +17,7 @@ Keep these in sync:
 - Kanidm's `ipFamily: ipv6` only controls its bind address; Kaniop has no dual-stack setting.
 
 Browser traffic still uses the canonical `https://sso.franta.us` issuer, and public access still enters through the Cloudflare tunnel to `envoy-external`. Remove the workaround once Pinchflat-NGX supports IPv6 connections (Mint `inet6: true`) or internal DNS returns an IPv4 address for `sso.franta.us`.
+
+## ID token signing
+
+Kanidm signs ID tokens with `ES256` by default, but this Pinchflat-NGX build expects `RS256` and fails the callback with `expected alg in JWT header to be "RS256", got: "ES256"`. The `pinchflat` Kanidm OAuth2 client sets `jwtLegacyCryptoEnable: true`, which makes Kanidm use legacy `RS256` for this client only. Keep it enabled unless Pinchflat-NGX updates its OIDC client to accept `ES256`.
