@@ -97,6 +97,7 @@ spec:
             port: *port
       streams:
         type: LoadBalancer
+        ipFamilyPolicy: RequireDualStack
         externalTrafficPolicy: Local
         annotations:
           external-dns.kubernetes.io/hostname: frigate-streams.franta.us
@@ -110,6 +111,7 @@ spec:
             protocol: UDP
       ha:
         type: LoadBalancer
+        ipFamilyPolicy: RequireDualStack
         externalTrafficPolicy: Local
         annotations:
           external-dns.kubernetes.io/hostname: frigate-ha.franta.us
