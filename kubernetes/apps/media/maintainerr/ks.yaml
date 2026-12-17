@@ -6,10 +6,26 @@ metadata:
   name: &app maintainerr
 spec:
   components:
+    - ../../../../components/envoy-gateway-oidc
     - ../../../../components/kopiur
   dependsOn:
+    - name: envoy-gateway-gateway
+      namespace: network
+    - name: external-secrets
+      namespace: external-secrets
+    - name: kanidm-instance
+      namespace: security
     - name: rook-ceph-cluster
       namespace: rook-ceph-external
+  healthChecks:
+    - apiVersion: kaniop.rs/v1beta1
+      kind: KanidmOAuth2Client
+      name: *app
+      namespace: media
+  healthCheckExprs:
+    - apiVersion: kaniop.rs/v1beta1
+      kind: KanidmOAuth2Client
+      current: status.ready
   interval: 1h
   path: "./kubernetes/apps/media/maintainerr/app"
   prune: true
@@ -21,4 +37,5 @@ spec:
   postBuild:
     substitute:
       APP: *app
+      APP_SCOPE_GROUP: media
       KOPIUR_CAPACITY: 1Gi

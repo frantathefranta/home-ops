@@ -1,19 +1,20 @@
 #+title: Envoy Gateway OIDC
 
-Gateway-level OIDC authentication for apps served through the
-`envoy-external` Gateway, using the Envoy Gateway `SecurityPolicy` (requires
-envoy-gateway >= v1.10) and Kanidm as the identity provider.
+Gateway-level OIDC authentication for apps served through an Envoy
+Gateway-managed Gateway (`envoy-internal` or `envoy-external`), using the Envoy
+Gateway `SecurityPolicy` (requires envoy-gateway >= v1.10) and Kanidm as the
+identity provider. The application stays unmodified.
 
-Instead of each application speaking OIDC on its own, the gateway redirects
-unauthenticated users to Kanidm and holds a per-host session cookie in front
-of the app. The application stays unmodified.
+Only browser traffic through the Gateway is authenticated; in-cluster ClusterIP
+clients are not.
 
 * Requirements
 
 - The app's HTTPRoute must live in the same namespace as this component and
   be named `${APP}` (set `APP_ROUTE_NAME` to override).
-- The app must be routed through `envoy-external` (parentRef
-  `network/envoy-external`), not the legacy Cilium `external` gateway.
+- The app must be routed through a Gateway managed by Envoy Gateway
+  (`network/envoy-internal` or `network/envoy-external`), not the legacy Cilium
+  `external` gateway.
 
 * Usage
 
@@ -38,15 +39,3 @@ spec:
       kind: KanidmOAuth2Client
       current: status.ready
 #+end_src
-
-* What it creates (per app)
-
-- `KanidmOAuth2Client` named `${APP}` -- registers an OAuth2 client under the
-  Kanidm `openid` issuer; issuer URL is
-  `https://sso.franta.us/oauth2/openid/${APP}`.
-- `PushSecret` -- pushes the operator-generated
-  `${APP}-kanidm-oauth2-credentials` secret to Akeyless under `/kanidm/${APP}`.
-- `ExternalSecret` -- materialises `${APP}-oidc` with `client-id` /
-  `client-secret` keys, which is what the SecurityPolicy references.
-- `SecurityPolicy` `${APP}-oidc` -- enforces OIDC on the app's HTTPRoute.
-  Callback path is `/oauth2/callback`, logout at `/logout`.

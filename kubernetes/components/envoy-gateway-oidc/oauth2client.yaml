@@ -13,7 +13,7 @@ spec:
   redirectUrl:
     - https://${APP_SUBDOMAIN:-${APP}}.franta.us/oauth2/callback
   scopeMap:
-    - group: people
+    - group: ${APP_SCOPE_GROUP:-people}
       scopes:
         - openid
         - profile
