@@ -59,7 +59,7 @@ spec:
               QBT_TORRENTING_PORT: &peerPort 18904
             envFrom:
               - secretRef:
-                  name: qbittorrent-music-secret
+                  name: *app
             probes:
               liveness: &probes
                 enabled: true
