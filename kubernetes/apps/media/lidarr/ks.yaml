@@ -7,14 +7,29 @@ metadata:
 spec:
   targetNamespace: media
   components:
+    - ../../../../components/envoy-gateway-oidc
     - ../../../../components/postgres
     - ../../../../components/zeroscaler
   dependsOn:
     - name: crunchy-postgres-operator
       namespace: database
+    - name: envoy-gateway-gateway
+      namespace: network
+    - name: external-secrets
+      namespace: external-secrets
+    - name: kanidm-instance
+      namespace: security
     - name: wrtag
       namespace: media
+  healthChecks:
+    - apiVersion: kaniop.rs/v1beta1
+      kind: KanidmOAuth2Client
+      name: *app
+      namespace: media
   healthCheckExprs:
+    - apiVersion: kaniop.rs/v1beta1
+      kind: KanidmOAuth2Client
+      current: status.ready
     - apiVersion: postgres-operator.crunchydata.com/v1beta1
       kind: PostgresCluster
       failed: status.conditions.filter(e, e.type == 'ProxyAvailable').all(e, e.status == 'False')
@@ -30,4 +45,5 @@ spec:
   postBuild:
     substitute:
       APP: *app
+      APP_SCOPE_GROUP: media
       PG_VERSION: "18"

@@ -1,8 +1,9 @@
 #+title: Envoy Gateway OIDC
 
-Gateway-level OIDC authentication for apps served through the
-`envoy-external` Gateway, using the Envoy Gateway `SecurityPolicy` (requires
-envoy-gateway >= v1.10) and Kanidm as the identity provider.
+Gateway-level OIDC authentication for apps served through an Envoy
+Gateway-managed Gateway (`envoy-internal` or `envoy-external`), using the Envoy
+Gateway `SecurityPolicy` (requires envoy-gateway >= v1.10) and Kanidm as the
+identity provider.
 
 Instead of each application speaking OIDC on its own, the gateway redirects
 unauthenticated users to Kanidm and holds a per-host session cookie in front
@@ -12,8 +13,9 @@ of the app. The application stays unmodified.
 
 - The app's HTTPRoute must live in the same namespace as this component and
   be named `${APP}` (set `APP_ROUTE_NAME` to override).
-- The app must be routed through `envoy-external` (parentRef
-  `network/envoy-external`), not the legacy Cilium `external` gateway.
+- The app must be routed through a Gateway managed by Envoy Gateway
+  (`network/envoy-internal` or `network/envoy-external`), not the legacy Cilium
+  `external` gateway.
 
 * Usage
 
@@ -29,6 +31,8 @@ spec:
       APP: <app>
       # Only when the subdomain differs from the app name:
       APP_SUBDOMAIN: recipes
+      # Kanidm group allowed to sign in (defaults to people):
+      APP_SCOPE_GROUP: media
   healthChecks:
     - apiVersion: kaniop.rs/v1beta1
       kind: KanidmOAuth2Client
