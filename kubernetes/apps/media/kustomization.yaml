@@ -7,7 +7,6 @@ resources:
   - ./autobrr/ks.yaml
   - ./bazarr/ks.yaml
   - ./beets/ks.yaml
-  - ./cross-seed-jeopardy/ks.yaml
   - ./cross-seed/ks.yaml
   - ./jellyseerr/ks.yaml
   - ./lidarr/ks.yaml
@@ -23,7 +22,6 @@ resources:
   - ./sonarr/ks.yaml
   - ./tautulli/ks.yaml
   - ./tqm/ks.yaml
-  - ./transmission/ks.yaml
   - ./wrtag/ks.yaml
 components:
   - ../../components/common

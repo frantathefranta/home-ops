@@ -7,14 +7,6 @@ infohash_v1=$2
 save_path=$3
 root_path=$4
 
-echo "[qbittorrent-complete] Contacting nemorosa for $${torrent_id}"
-if ! curl --fail --silent --show-error --request POST \
-    --header "Authorization: Bearer $${NEMOROSA_API_KEY}" \
-    --output /dev/null \
-    "http://127.0.0.1:8256/api/webhook?infohash=$${torrent_id}"; then
-    echo "[qbittorrent-complete] nemorosa webhook failed for $${torrent_id}" >&2
-fi
-
 # Query all trackers; qBittorrent's %T only reports the current tracker.
 tracker_hosts=$(curl --fail --silent --show-error \
     "http://127.0.0.1:8080/api/v2/torrents/trackers?hash=$${torrent_id}" |
