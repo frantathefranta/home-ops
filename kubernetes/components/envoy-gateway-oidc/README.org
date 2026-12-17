@@ -3,11 +3,10 @@
 Gateway-level OIDC authentication for apps served through an Envoy
 Gateway-managed Gateway (`envoy-internal` or `envoy-external`), using the Envoy
 Gateway `SecurityPolicy` (requires envoy-gateway >= v1.10) and Kanidm as the
-identity provider.
+identity provider. The application stays unmodified.
 
-Instead of each application speaking OIDC on its own, the gateway redirects
-unauthenticated users to Kanidm and holds a per-host session cookie in front
-of the app. The application stays unmodified.
+Only browser traffic through the Gateway is authenticated; in-cluster ClusterIP
+clients are not.
 
 * Requirements
 
@@ -31,8 +30,6 @@ spec:
       APP: <app>
       # Only when the subdomain differs from the app name:
       APP_SUBDOMAIN: recipes
-      # Kanidm group allowed to sign in (defaults to people):
-      APP_SCOPE_GROUP: media
   healthChecks:
     - apiVersion: kaniop.rs/v1beta1
       kind: KanidmOAuth2Client
@@ -42,15 +39,3 @@ spec:
       kind: KanidmOAuth2Client
       current: status.ready
 #+end_src
-
-* What it creates (per app)
-
-- `KanidmOAuth2Client` named `${APP}` -- registers an OAuth2 client under the
-  Kanidm `openid` issuer; issuer URL is
-  `https://sso.franta.us/oauth2/openid/${APP}`.
-- `PushSecret` -- pushes the operator-generated
-  `${APP}-kanidm-oauth2-credentials` secret to Akeyless under `/kanidm/${APP}`.
-- `ExternalSecret` -- materialises `${APP}-oidc` with `client-id` /
-  `client-secret` keys, which is what the SecurityPolicy references.
-- `SecurityPolicy` `${APP}-oidc` -- enforces OIDC on the app's HTTPRoute.
-  Callback path is `/oauth2/callback`, logout at `/logout`.
