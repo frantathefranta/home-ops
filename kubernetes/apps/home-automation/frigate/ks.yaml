@@ -8,6 +8,7 @@ spec:
   components:
     - ../../../../components/envoy-gateway-oidc
     - ../../../../components/kopiur
+    - ../../../../components/zeroscaler
   dependsOn:
     - name: envoy-gateway-gateway
       namespace: network
