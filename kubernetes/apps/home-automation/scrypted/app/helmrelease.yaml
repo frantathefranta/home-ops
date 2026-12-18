@@ -16,9 +16,9 @@ spec:
         - name: gpu
           resourceClaimTemplateName: scrypted-gpu
       tolerations:
-        # - key: special
-        #   operator: Exists
-        #   effect: NoSchedule
+        - key: special
+          operator: Exists
+          effect: NoSchedule
         - key: node.kubernetes.io/assignment
           value: intel-gpu
           operator: Equal
@@ -124,9 +124,3 @@ spec:
         type: emptyDir
         globalMounts:
           - path: /.npm
-      recs:
-        type: nfs
-        server: ${NAS_IP}
-        path: /emc1/scrypted
-        globalMounts:
-          - path: /recs
