@@ -118,8 +118,6 @@ spec:
         annotations:
           external-dns.kubernetes.io/hostname: frigate-ha.franta.us
         ports:
-          api:
-            port: *port
           rtsp:
             port: 8554
           webrtc-tcp:
@@ -149,14 +147,12 @@ spec:
         ingress:
           # Home Assistant is outside the cluster and cannot complete the
           # Envoy/Kanidm OIDC flow. Allow only its addresses on the dedicated
-          # HA LoadBalancer; port 5000 is unauthenticated.
+          # HA stream LoadBalancer. The HTTP API goes through Envoy with Basic Auth.
           - fromCIDRSet:
               - cidr: 10.0.20.30/32
               - cidr: 2600:1702:6630:3fe1:10:0:20:30/128
             toPorts:
               - ports:
-                  - port: "5000"
-                    protocol: TCP
                   - port: "8554"
                     protocol: TCP
                   - port: "8555"
