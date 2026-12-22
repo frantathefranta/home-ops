@@ -1,29 +1,40 @@
 {
-  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   extends: [
-    "github>home-operations/renovate-presets",
-    "github>home-operations/renovate-presets//apps/grafanaDashboards.json5",
-    "github>home-operations/renovate-presets//apps/talosFactory.json5",
-    "github>frantathefranta/home-ops//.renovate/labels.json5",
-    "github>frantathefranta/home-ops//.renovate/groups.json5",
-    "github>frantathefranta/home-ops//.renovate/autoMerge.json5",
+    'github>home-operations/renovate-presets',
+    'github>home-operations/renovate-presets//apps/grafanaDashboards.json5',
+    'github>home-operations/renovate-presets//apps/talosFactory.json5',
+    'github>frantathefranta/home-ops//.renovate/labels.json5',
+    'github>frantathefranta/home-ops//.renovate/groups.json5',
+    'github>frantathefranta/home-ops//.renovate/autoMerge.json5',
   ],
-  timezone: "America/Detroit",
-  dependencyDashboardTitle: "Renovate Dashboard",
-  suppressNotifications: ["prEditedNotification", "prIgnoreNotification"],
-  commitBodyTable: true,
-  rebaseWhen: "auto",
-  platformCommit: "enabled",
-  username: "lord-of-lightning-bot[bot]",
-  gitAuthor:
-    "lord-of-lightning-bot <170540725+lord-of-lightning-bot[bot]@users.noreply.github.com>",
-  flux: {
-    managerFilePatterns: ["/^kubernetes/.+\\.ya?ml$/"],
+  timezone: 'America/Detroit',
+  dependencyDashboard: {
+    title: 'Renovate Dashboard',
   },
-  "helm-values": {
-    managerFilePatterns: ["/^kubernetes/.+\\.ya?ml$/"],
+  suppressNotifications: [
+    'prEditedNotification',
+    'prIgnoreNotification',
+  ],
+  commitBodyTable: true,
+  rebaseWhen: 'auto',
+  platformCommit: 'enabled',
+  username: 'lord-of-lightning-bot[bot]',
+  gitAuthor: 'lord-of-lightning-bot <170540725+lord-of-lightning-bot[bot]@users.noreply.github.com>',
+  flux: {
+    managerFilePatterns: [
+      '/^kubernetes/.+\\.ya?ml$/',
+    ],
+  },
+  'helm-values': {
+    managerFilePatterns: [
+      '/^kubernetes/.+\\.ya?ml$/',
+    ],
   },
   kubernetes: {
-    managerFilePatterns: ["/^kubernetes/.+\\.ya?ml$/", "/^talos/.+\\.ya?ml$/"],
+    managerFilePatterns: [
+      '/^kubernetes/.+\\.ya?ml$/',
+      '/^talos/.+\\.ya?ml$/',
+    ],
   },
 }
