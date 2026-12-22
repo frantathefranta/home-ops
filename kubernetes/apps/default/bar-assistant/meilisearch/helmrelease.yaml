@@ -25,6 +25,7 @@ spec:
   values:
     environment:
       MEILI_ENV: production
+      MEILI_UPGRADE_DB: "true"
     envFrom:
       - secretRef:
           name: meilisearch-secret
