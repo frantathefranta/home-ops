@@ -35,20 +35,20 @@
       ignoreTests: false,
     },
     {
-      description: "Auto-merge Grafana dashboard revisions straight to the branch (rendered only inside Grafana)",
+      description: "Auto-merge Grafana dashboard revisions as PRs after checks pass",
       matchDatasources: ["custom.grafana-dashboards"],
       automerge: true,
-      automergeType: "branch",
-      ignoreTests: true,
+      automergeType: "pr",
+      ignoreTests: false,
     },
     {
-      description: "Auto-merge GitHub Actions minor and patch updates straight to the branch after 3 days",
+      description: "Auto-merge GitHub Actions minor and patch updates as PRs after a 3-day stability window",
       matchManagers: ["github-actions"],
       matchUpdateTypes: ["minor", "patch"],
       minimumReleaseAge: "3 days",
       automerge: true,
-      automergeType: "branch",
-      ignoreTests: true,
+      automergeType: "pr",
+      ignoreTests: false,
     },
     {
       description: "Auto-merge trusted actions/* GitHub Actions updates sooner",
@@ -57,8 +57,8 @@
       matchUpdateTypes: ["minor", "patch", "digest"],
       minimumReleaseAge: "1 minute",
       automerge: true,
-      automergeType: "branch",
-      ignoreTests: true,
+      automergeType: "pr",
+      ignoreTests: false,
     },
 
     {
