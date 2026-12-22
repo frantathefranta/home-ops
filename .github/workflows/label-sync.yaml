@@ -27,4 +27,5 @@ jobs:
         uses: EndBug/label-sync@52074158190acb45f3077f9099fea818aa43f97a # v2
         with:
           config-file: .github/labels.yaml
-          delete-other-labels: true
+          # Keep ad-hoc labels (todo, etc.) instead of deleting anything not listed here.
+          delete-other-labels: false
