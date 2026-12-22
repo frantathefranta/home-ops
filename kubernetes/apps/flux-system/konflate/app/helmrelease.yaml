@@ -17,6 +17,9 @@ spec:
       repo: github://frantathefranta/home-ops
       statusChecks: true
       verifyImages: true
+      # Match Helm rendering to the cluster this release installs into.
+      kubeVersion: "{{ .Capabilities.KubeVersion.Version }}"
+      helmApiVersions: '{{ join "," .Capabilities.APIVersions }}'
     httpRoute:
       enabled: true
       annotations:
@@ -28,6 +31,12 @@ spec:
         - name: envoy-external
           namespace: network
           sectionName: https
+    persistence:
+      enabled: true
+      storageClass: ceph-rbd
+      accessModes:
+        - ReadWriteOnce
+      size: 10Gi
     secret:
       existingSecret: konflate-secret
     monitoring:
