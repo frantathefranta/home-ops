@@ -22,7 +22,8 @@ kind: Kustomization
 metadata:
   name: gateway-api
 spec:
-  prune: true
+  # Keep the CRDs in place if this Kustomization is ever removed.
+  prune: false
   sourceRef:
     kind: GitRepository
     name: gateway-api-crd
