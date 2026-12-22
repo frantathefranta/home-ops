@@ -6,11 +6,11 @@
 - { name:  "area/terraform",             color: "7b42bc" }
 # Renovate
 - { name:  "renovate/container",         color: "0e7490" }
-- { name:  "renovate/github-action",     color: "0e7490" }
-- { name:  "renovate/github-release",    color: "0e7490" }
-- { name:  "renovate/grafana-dashboard", color: "0e7490" }
-- { name:  "renovate/helm",              color: "0e7490" }
-- { name:  "renovate/talos",             color: "0e7490" }
+- { name:  "renovate/github-action",     color: "0f766e" }
+- { name:  "renovate/github-release",    color: "06b6d4" }
+- { name:  "renovate/grafana-dashboard", color: "14b8a6" }
+- { name:  "renovate/helm",              color: "0891b2" }
+- { name:  "renovate/talos",             color: "2dd4bf" }
 # Semantic Type
 - { name:  "type/patch",                 color: "2da44e" }
 - { name:  "type/minor",                 color: "d29922" }
