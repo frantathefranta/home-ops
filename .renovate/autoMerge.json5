@@ -1,37 +1,105 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "packageRules": [
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  description: [
+    "Auto-merge policy: routine patch, digest, and aged minor updates merge once",
+    "PR checks pass; major updates and high-blast-radius infrastructure wait for",
+    "a human. Rules are ordered allow-first, manual-review-last so the manual",
+    "exclusions always win over an earlier allow rule.",
+  ],
+  packageRules: [
     {
-      "description": "Auto-merge Helm Releases",
-      "matchDatasources": [
-        "docker"
-      ],
-      "automerge": true,
-      "automergeType": "pr",
-      "matchUpdateTypes": [
-        "minor",
-        "patch"
-      ],
-      "matchPackageNames": [
-        "/kube-prometheus-stack/",
-        "/grafana/"
-      ],
-      "ignoreTests": false
+      description: "Auto-merge container and Helm patch updates as PRs after a 3-day stability window",
+      matchDatasources: ["docker", "helm"],
+      matchUpdateTypes: ["patch"],
+      minimumReleaseAge: "3 days",
+      automerge: true,
+      automergeType: "pr",
+      ignoreTests: false,
     },
     {
-      "description": "Auto-merge container digests and patch updates for trusted containers",
-      "matchDatasources": [
-        "docker"
+      description: "Auto-merge container and Helm digest updates as PRs (digests rarely carry a release timestamp, so no age gate)",
+      matchDatasources: ["docker", "helm"],
+      matchUpdateTypes: ["digest"],
+      automerge: true,
+      automergeType: "pr",
+      ignoreTests: false,
+    },
+    {
+      description: "Auto-merge container and Helm minor updates as PRs after a 7-day stability window, excluding 0.x versions where a minor can break",
+      matchDatasources: ["docker", "helm"],
+      matchUpdateTypes: ["minor"],
+      matchCurrentVersion: "!/^v?0\\.",
+      minimumReleaseAge: "7 days",
+      automerge: true,
+      automergeType: "pr",
+      ignoreTests: false,
+    },
+    {
+      description: "Auto-merge Grafana dashboard revisions straight to the branch (rendered only inside Grafana)",
+      matchDatasources: ["custom.grafana-dashboards"],
+      automerge: true,
+      automergeType: "branch",
+      ignoreTests: true,
+    },
+    {
+      description: "Auto-merge GitHub Actions minor and patch updates straight to the branch after 3 days",
+      matchManagers: ["github-actions"],
+      matchUpdateTypes: ["minor", "patch"],
+      minimumReleaseAge: "3 days",
+      automerge: true,
+      automergeType: "branch",
+      ignoreTests: true,
+    },
+    {
+      description: "Auto-merge trusted actions/* GitHub Actions updates sooner",
+      matchManagers: ["github-actions"],
+      matchPackageNames: ["/^actions//"],
+      matchUpdateTypes: ["minor", "patch", "digest"],
+      minimumReleaseAge: "1 minute",
+      automerge: true,
+      automergeType: "branch",
+      ignoreTests: true,
+    },
+
+    {
+      description: "Never auto-merge major updates",
+      matchUpdateTypes: ["major"],
+      automerge: false,
+    },
+    {
+      description: "Rook-Ceph: manual review",
+      matchPackageNames: ["/rook-ceph/"],
+      automerge: false,
+    },
+    {
+      description: "Cilium: manual review",
+      matchPackageNames: ["/cilium/"],
+      automerge: false,
+    },
+    {
+      description: "Flux (operator, instance, and distribution): manual review",
+      matchPackageNames: [
+        "/flux-operator/",
+        "/flux-instance/",
+        "/^fluxcd\\//",
+        "/^controlplaneio-fluxcd\\//",
       ],
-      "automerge": true,
-      "matchUpdateTypes": [
-        "digest"
-      ],
-      "matchPackagePatterns": [
-        "/bjw-s/",
-        "/home-operations/",
-        "/frantathefranta/"
-      ]
-    }
-  ]
+      automerge: false,
+    },
+    {
+      description: "Dragonfly operator: manual review",
+      matchPackageNames: ["/dragonfly(?:db)?\\.operator/"],
+      automerge: false,
+    },
+    {
+      description: "Talos factory images and upgrades: manual review",
+      matchDatasources: ["custom.talos-factory"],
+      automerge: false,
+    },
+    {
+      description: "Kubelet is upgraded in lockstep with Talos: manual review",
+      matchPackageNames: ["/^ghcr\\.io\\/siderolabs\\/kubelet$/"],
+      automerge: false,
+    },
+  ],
 }
