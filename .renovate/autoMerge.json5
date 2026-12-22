@@ -35,6 +35,16 @@
       ignoreTests: false,
     },
     {
+      description: "Auto-merge Python requirements patch and minor updates as PRs after a 7-day stability window, excluding 0.x versions where a minor can break",
+      matchDatasources: ["pypi"],
+      matchUpdateTypes: ["patch", "minor"],
+      matchCurrentVersion: "!/^v?0\\.",
+      minimumReleaseAge: "7 days",
+      automerge: true,
+      automergeType: "pr",
+      ignoreTests: false,
+    },
+    {
       description: "Auto-merge Grafana dashboard revisions as PRs after checks pass",
       matchDatasources: ["custom.grafana-dashboards"],
       automerge: true,

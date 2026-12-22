@@ -19,7 +19,6 @@
   commitBodyTable: true,
   rebaseWhen: 'auto',
   platformCommit: 'enabled',
-  username: 'lord-of-lightning-bot[bot]',
   gitAuthor: 'lord-of-lightning-bot <170540725+lord-of-lightning-bot[bot]@users.noreply.github.com>',
   flux: {
     managerFilePatterns: [
