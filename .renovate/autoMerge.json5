@@ -45,13 +45,6 @@
       ignoreTests: false,
     },
     {
-      description: "Auto-merge Grafana dashboard revisions as PRs after checks pass",
-      matchDatasources: ["custom.grafana-dashboards"],
-      automerge: true,
-      automergeType: "pr",
-      ignoreTests: false,
-    },
-    {
       description: "Auto-merge GitHub Actions minor and patch updates as PRs after a 3-day stability window",
       matchManagers: ["github-actions"],
       matchUpdateTypes: ["minor", "patch"],
@@ -98,7 +91,7 @@
     },
     {
       description: "Dragonfly operator: manual review",
-      matchPackageNames: ["/dragonfly(?:db)?\\.operator/"],
+      matchPackageNames: ["/dragonfly(?:db)?[-./]operator/"],
       automerge: false,
     },
     {
@@ -107,9 +100,23 @@
       automerge: false,
     },
     {
-      description: "Kubelet is upgraded in lockstep with Talos: manual review",
-      matchPackageNames: ["/^ghcr\\.io\\/siderolabs\\/kubelet$/"],
+      description: "Kubernetes control plane images and kubelet (Talos-managed): manual review",
+      matchPackageNames: [
+        "/^registry\\.k8s\\.io\\/kube-(?:apiserver|controller-manager|proxy|scheduler)$/",
+        "/^ghcr\\.io\\/siderolabs\\/kubelet$/",
+      ],
       automerge: false,
+    },
+
+    // Declared after the manual-review rules on purpose: dashboard revisions use a
+    // major-only versioning scheme, so the "never auto-merge majors" rule above
+    // would otherwise capture them.
+    {
+      description: "Auto-merge Grafana dashboard revisions as PRs after checks pass",
+      matchDatasources: ["custom.grafana-dashboards"],
+      automerge: true,
+      automergeType: "pr",
+      ignoreTests: false,
     },
   ],
 }
