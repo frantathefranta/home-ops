@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: meilisearch
-      version: 0.17.2
+      version: 0.42.0
       sourceRef:
         kind: HelmRepository
         name: meilisearch
@@ -25,6 +25,7 @@ spec:
   values:
     environment:
       MEILI_ENV: production
+      MEILI_UPGRADE_DB: "true"
     envFrom:
       - secretRef:
           name: meilisearch-secret
