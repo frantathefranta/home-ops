@@ -1,4 +1,14 @@
 #+title: Meilisearch
+* Automatic database upgrades
+The HelmRelease sets ~MEILI_UPGRADE_DB=true~ (see the [[https://www.meilisearch.com/docs/learn/update_and_migration/updating#updating-with-the-upgrade-db-flag][updating docs]]).
+On startup Meilisearch compares the database version with the binary version and, when they differ, runs the ~UpgradeDatabase~ task automatically. When they match it is a no-op, so leaving the variable set is safe and chart/image bumps upgrade the database on the first start of the new pod.
+
+Caveats:
+- Upgrades are not atomic. Take a snapshot (or back up the PVC) before a large jump.
+- Once the new version has written the database you cannot roll back by reverting the image tag; restore the backup instead.
+- The database must be at least v1.12. Older databases make Meilisearch refuse to start with ~--upgrade-db~ and require a dump import (see below).
+- Meilisearch rejects downgrades, so keep major updates out of auto-merge (they are manual in ~.renovate/autoMerge.json5~).
+
 * Upgrade from >=1.12
 There is now an [[https://www.meilisearch.com/docs/learn/update_and_migration/updating#dumpless-upgrade-][Experimental Dumpless Upgrade]] for ~meilisearch~.
 The steps are reduced to just scaling down the ~StatefulSets~, then setting up a pod with meilisearch binary in it and running this command:

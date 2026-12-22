@@ -25,6 +25,9 @@ spec:
   values:
     environment:
       MEILI_ENV: production
+      # Let Meilisearch upgrade its database on startup when the version changes.
+      # No-op when the binary matches the database version.
+      MEILI_UPGRADE_DB: "true"
     envFrom:
       - secretRef:
           name: meilisearch-secret
