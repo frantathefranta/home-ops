@@ -8,7 +8,6 @@ resources:
   - ./descheduler/ks.yaml
   - ./etcd-defrag/ks.yaml
   - ./fstrim/ks.yaml
-  - ./gateway-api/ks.yaml
   - ./gateway-certificate/ks.yaml
   - ./metrics-server/ks.yaml
   - ./node-feature-discovery/ks.yaml
