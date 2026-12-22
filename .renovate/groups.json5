@@ -33,6 +33,18 @@
       },
     },
     {
+      description: "Kubernetes control plane Group",
+      groupName: "Kubernetes",
+      matchDatasources: ["docker"],
+      matchPackageNames: [
+        "/^registry\\.k8s\\.io\\/kube-(?:apiserver|controller-manager|proxy|scheduler)$/",
+        "/^ghcr\\.io\\/siderolabs\\/kubelet$/",
+      ],
+      group: {
+        commitMessageTopic: "{{{groupName}}} group",
+      },
+    },
+    {
       description: "CoreDNS Group",
       groupName: "CoreDNS",
       matchDatasources: ["docker"],
