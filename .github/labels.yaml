@@ -1,19 +1,23 @@
 ---
 # Area
-- { name:  "area/github",                color: "0e8a16" }
-- { name:  "area/kubernetes",            color: "0e8a16" }
-- { name:  "area/taskfile",              color: "0e8a16" }
-- { name:  "area/terraform",             color: "0e8a16" }
+- { name:  "area/github",                color: "57606a" }
+- { name:  "area/kubernetes",            color: "1f6feb" }
+- { name:  "area/taskfile",              color: "1a7f37" }
+- { name:  "area/terraform",             color: "7b42bc" }
 # Renovate
-- { name:  "renovate/container",         color: "027fa0" }
-- { name:  "renovate/github-action",     color: "027fa0" }
-- { name:  "renovate/github-release",    color: "027fa0" }
-- { name:  "renovate/grafana-dashboard", color: "027fa0" }
-- { name:  "renovate/helm",              color: "027fa0" }
+- { name:  "renovate/container",         color: "0e7490" }
+- { name:  "renovate/github-action",     color: "0f766e" }
+- { name:  "renovate/github-release",    color: "06b6d4" }
+- { name:  "renovate/grafana-dashboard", color: "14b8a6" }
+- { name:  "renovate/helm",              color: "0891b2" }
+- { name:  "renovate/talos",             color: "2dd4bf" }
 # Semantic Type
-- { name:  "type/patch",                 color: "ffec19" }
-- { name:  "type/minor",                 color: "ff9800" }
-- { name:  "type/major",                 color: "f6412d" }
-- { name:  "type/break",                 color: "f6412d" }
+- { name:  "type/patch",                 color: "2da44e" }
+- { name:  "type/minor",                 color: "d29922" }
+- { name:  "type/major",                 color: "cf222e" }
+- { name:  "type/break",                 color: "82071e" }
+- { name:  "type/digest",                color: "1a7f37" }
+# Workflow
+- { name:  "todo",                       color: "1d76db" }
 # Uncategorized
-- { name:  "hold/upstream",              color: "ee0701" }
+- { name:  "hold/upstream",              color: "6e7781" }

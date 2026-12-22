@@ -1,12 +1,22 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: [
-    "github>frantathefranta/renovate-config",
+    "github>home-operations/renovate-presets",
+    "github>home-operations/renovate-presets//apps/grafanaDashboards.json5",
+    "github>home-operations/renovate-presets//apps/talosFactory.json5",
+    "github>frantathefranta/home-ops//.renovate/labels.json5",
     "github>frantathefranta/home-ops//.renovate/groups.json5",
     "github>frantathefranta/home-ops//.renovate/autoMerge.json5",
-    "github>frantathefranta/home-ops//.renovate/grafanaDashboards.json5",
-    "github>frantathefranta/home-ops//.renovate/talosFactory.json5",
   ],
+  timezone: "America/Detroit",
+  dependencyDashboardTitle: "Renovate Dashboard",
+  suppressNotifications: ["prEditedNotification", "prIgnoreNotification"],
+  commitBodyTable: true,
+  rebaseWhen: "auto",
+  platformCommit: "enabled",
+  username: "lord-of-lightning-bot[bot]",
+  gitAuthor:
+    "lord-of-lightning-bot <170540725+lord-of-lightning-bot[bot]@users.noreply.github.com>",
   flux: {
     managerFilePatterns: ["/^kubernetes/.+\\.ya?ml$/"],
   },
