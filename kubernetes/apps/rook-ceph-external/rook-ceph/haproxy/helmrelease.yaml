@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/haproxytech/haproxy-docker-alpine
-              tag: 3.5.1@sha256:bd77dbf4a6ef261d3b87c35658e8a155514f66e03d173159cfb3209bbdf6a642
+              tag: 3.5.1@sha256:8c6055f98f6881d24577ac0e846c8fc67f4088e756c82a7fad04559aa1426f77
             probes:
               liveness: &probes
                 enabled: true
