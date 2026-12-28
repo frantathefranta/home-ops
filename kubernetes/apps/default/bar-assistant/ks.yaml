@@ -49,7 +49,7 @@ spec:
   postBuild:
     substitute:
       APP: *app
-      KOPIUR_CAPACITY: 1Gi
+      KOPIUR_CAPACITY: 2Gi
       KOPIUR_MOVER_GID: "33"
       KOPIUR_MOVER_UID: "33"
       GATUS_SUBDOMAIN: bar
