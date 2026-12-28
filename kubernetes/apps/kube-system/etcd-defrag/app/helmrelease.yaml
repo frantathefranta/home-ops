@@ -23,7 +23,7 @@ spec:
         - key: node-role.kubernetes.io/control-plane
           operator: Exists
     controllers:
-      *app:
+      etcd-defrag:
         type: cronjob
         cronjob:
           schedule: "0 3 * * 0"
