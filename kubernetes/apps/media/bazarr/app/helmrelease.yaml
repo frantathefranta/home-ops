@@ -92,9 +92,10 @@ spec:
               tag: v4.8.1@sha256:6eabb33faf08810811756f364a8e2ec9a3a2622363352e469f7bef78cc2294f5
             env:
               GITSYNC_REPO: https://github.com/KBlixt/subcleaner
-              GITSYNC_REF: master
+              GITSYNC_REF: f2022c522fc580edb7597ef53e17b1ba1801957a # master
               GITSYNC_PERIOD: 24h
               GITSYNC_ROOT: /add-ons
+              GITSYNC_GIT_CONFIG: safe.directory:/add-ons
             securityContext: *securityContext
             resources:
               requests:
