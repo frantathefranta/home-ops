@@ -14,10 +14,14 @@ spec:
       frigate:
         pod:
           nodeSelector:
-            kubernetes.io/hostname: talos-g3-mini
+            intel.feature.node.kubernetes.io/gpu: "true"
           tolerations:
             - key: special
               operator: Exists
+              effect: NoSchedule
+            - key: node.kubernetes.io/assignment
+              value: intel-gpu
+              operator: Equal
               effect: NoSchedule
           resourceClaims:
             - name: gpu

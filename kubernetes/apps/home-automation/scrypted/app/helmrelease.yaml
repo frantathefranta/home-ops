@@ -24,16 +24,8 @@ spec:
           operator: Equal
           effect: NoSchedule
 
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-          - weight: 1
-            preference:
-              matchExpressions:
-              - key: node.kubernetes.io/assignment
-                operator: In
-                values:
-                - intel-gpu
+      nodeSelector:
+        intel.feature.node.kubernetes.io/gpu: "true"
     controllers:
       scrypted:
         annotations:
