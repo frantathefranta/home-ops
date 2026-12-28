@@ -6,6 +6,11 @@
     "a human. Rules are ordered allow-first, manual-review-last so the manual",
     "exclusions always win over an earlier allow rule.",
   ],
+  // Renovate's Docker datasource only exposes releaseTimestamp for Docker Hub
+  // (tag_last_pushed). Images on ghcr.io, quay.io, code.forgejo.org, etc. have
+  // no timestamp, and the default "timestamp-required" would keep them pending
+  // forever. Treat missing timestamps as passing the age check instead.
+  minimumReleaseAgeBehaviour: "timestamp-optional",
   packageRules: [
     {
       description: "Auto-merge container and Helm patch updates as PRs after a 1-day stability window",
