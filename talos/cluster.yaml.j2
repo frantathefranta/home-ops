@@ -61,6 +61,10 @@ endpoint: https://discovery.talos.dev/
 ---
 apiVersion: v1alpha1
 kind: ResolverConfig
+# Pin internal resolvers; Talos 1.15 merges public IPv6 defaults into DHCP's IPv4 set.
+nameservers:
+  - address: 10.0.10.1
+  - address: 2600:1702:6630:3fe0:10:0:10:1
 searchDomains:
   domains: []
 hostDNS:
