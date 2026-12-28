@@ -25,8 +25,8 @@ spec:
         icmp:
           prober: icmp
           timeout: 5s
-          # icmp:
-          #   preferred_ip_protocol: ip4
+          icmp:
+            preferred_ip_protocol: ip4
         icmp_ipv4:
           prober: icmp
           timeout: 5s
