@@ -122,6 +122,12 @@
       ],
       automerge: false,
     },
+    {
+      description: "Helm app-template chart: minor and major updates need manual review (patch updates may auto-merge)",
+      matchPackageNames: ["/^ghcr\\.io\\/bjw-s-labs\\/helm\\/app-template$/"],
+      matchUpdateTypes: ["minor", "major"],
+      automerge: false,
+    },
 
     // Declared after the manual-review rules on purpose: dashboard revisions use a
     // major-only versioning scheme, so the "never auto-merge majors" rule above
