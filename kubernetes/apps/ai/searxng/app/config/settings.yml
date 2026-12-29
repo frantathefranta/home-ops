@@ -16,7 +16,6 @@ search:
     - json
 
 server:
-  secret_key: "Sf4m8ye8iXqYdzOvZmwI3dwPVexEOj5rBPdu7mvXk9E"
   limiter: false
   public_instance: false
 

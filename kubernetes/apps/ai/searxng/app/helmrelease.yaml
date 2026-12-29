@@ -19,6 +19,12 @@ spec:
             image:
               repository: docker.io/searxng/searxng
               tag: 2026.12.26-34c191342@sha256:65fbc80818551d6709ec3e231a4c33fa10fa51102be750fae1cffa0f5d29103b
+            env:
+              SEARXNG_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: searxng-secret
+                    key: SEARXNG_SECRET
             probes:
               liveness: &probes
                 enabled: true
