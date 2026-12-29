@@ -27,8 +27,11 @@ outgoing:
 engines:
   - name: bing
     disabled: false
+    weight: 0.5
   - name: brave
     disabled: false
+  - name: duckduckgo
+    weight: 1.5
   - name: google
     disabled: false
   - name: wikipedia
