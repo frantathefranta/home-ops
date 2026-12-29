@@ -1,0 +1,37 @@
+use_default_settings:
+  engines:
+    keep_only:
+      - bing
+      - brave
+      - duckduckgo
+      - google
+      - wikipedia
+
+general:
+  enable_metrics: false
+
+search:
+  formats:
+    - html
+    - json
+
+server:
+  secret_key: "Sf4m8ye8iXqYdzOvZmwI3dwPVexEOj5rBPdu7mvXk9E"
+  limiter: false
+  public_instance: false
+
+outgoing:
+  request_timeout: 4.0
+  max_request_timeout: 8.0
+
+engines:
+  - name: bing
+    disabled: false
+  - name: brave
+    disabled: false
+  - name: google
+    disabled: false
+  - name: wikipedia
+    display_type:
+      - infobox
+      - list
