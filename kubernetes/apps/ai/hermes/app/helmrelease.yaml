@@ -73,6 +73,7 @@ spec:
               HERMES_WRITE_SAFE_ROOT: /opt/data
               HOME: /opt/data
               PATH: /opt/data/shared/bin:/opt/data/.local/bin:/opt/data/.local/share/mise/shims:/opt/mise:/opt/hermes/.venv/bin:/opt/hermes/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+              SEARXNG_URL: http://searxng.ai.svc.cluster.local:8080
               # Named profiles change HOME in terminal sessions; keep mise shared.
               MISE_CACHE_DIR: /opt/data/.cache/mise
               MISE_CONFIG_DIR: /opt/data/.config/mise
