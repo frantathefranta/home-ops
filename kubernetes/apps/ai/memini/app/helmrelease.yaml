@@ -50,22 +50,14 @@ spec:
       data:
         existingClaim: *app
     route:
-      api:
-        hostnames:
-          - memini.franta.us
-        parentRefs: &internalGateway
-          - name: envoy-internal
-            namespace: network
-            sectionName: https
-        rules:
-          - backendRefs:
-              - identifier: main
-                port: http
       ui:
         enabled: true
         hostnames:
-          - memini-dash.franta.us
-        parentRefs: *internalGateway
+          - memini.franta.us
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
         rules:
           - backendRefs:
               - identifier: main
