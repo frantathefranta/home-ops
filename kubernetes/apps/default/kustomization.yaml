@@ -10,6 +10,7 @@ resources:
   - ./lubelog/ks.yaml
   - ./miniflux/ks.yaml
   - ./opentodo/ks.yaml
+  - ./outline/ks.yaml
   - ./paperless/ks.yaml
   - ./smtp-relay/ks.yaml
   - ./syncthing/ks.yaml

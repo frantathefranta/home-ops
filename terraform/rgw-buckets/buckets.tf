@@ -4,7 +4,8 @@ locals {
     "volsync",
     "dragonfly",
     "netbox",
-    "forgejo"
+    "forgejo",
+    "outline"
   ]
 }
 
