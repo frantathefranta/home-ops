@@ -5,6 +5,7 @@ kind: Kustomization
 namespace: ai
 resources:
   - ./hermes/ks.yaml
+  - ./memini/ks.yaml
   - ./searxng/ks.yaml
 components:
   - ../../components/common

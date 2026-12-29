@@ -1,0 +1,79 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app memini
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: *app
+  values:
+    controllers:
+      main:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        pod:
+          securityContext:
+            fsGroup: 65532
+            fsGroupChangePolicy: OnRootMismatch
+            runAsGroup: 65532
+            runAsNonRoot: true
+            runAsUser: 65532
+            seccompProfile:
+              type: RuntimeDefault
+        containers:
+          main:
+            image:
+              repository: ghcr.io/eleboucher/memini
+            env:
+              MEMINI_DEFAULT_NAMESPACE: hermes
+              MEMINI_EMBED_BASE_URL: https://openrouter.ai/api/v1
+              MEMINI_EMBED_MODEL: openai/text-embedding-3-small
+              MEMINI_EMBED_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: memini-secret
+                    key: MEMINI_EMBED_API_KEY
+              MEMINI_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: memini-secret
+                    key: MEMINI_API_KEY
+            resources:
+              requests:
+                cpu: 10m
+              limits:
+                memory: 512Mi
+    persistence:
+      data:
+        existingClaim: *app
+    route:
+      api:
+        hostnames:
+          - memini.franta.us
+        parentRefs: &internalGateway
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: http
+      ui:
+        enabled: true
+        hostnames:
+          - memini-dash.franta.us
+        parentRefs: *internalGateway
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: ui
+    serviceMonitor:
+      main:
+        enabled: true
+    grafanaDashboards:
+      enabled: true
+    prometheusRule:
+      enabled: true
