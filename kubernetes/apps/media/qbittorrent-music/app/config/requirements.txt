@@ -2,7 +2,7 @@
 gazelle-origin @ https://github.com/spinfast319/gazelle-origin/archive/688155bc250cfa250dc4d26b96088f59fcf4c0ab.tar.gz
 PyYAML==6.0.5
 requests==2.34.2
-python-dotenv==1.2.4
+python-dotenv==1.2.5
 certifi==2026.11.20
 charset-normalizer==3.5.3
 idna==3.22
