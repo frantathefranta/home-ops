@@ -3,6 +3,7 @@
   extends: [
     'github>home-operations/renovate-presets',
     'github>home-operations/renovate-presets//apps/grafanaDashboards.json5',
+    'github>home-operations/renovate-presets//apps/searxng.json5',
     'github>home-operations/renovate-presets//apps/talosFactory.json5',
     'github>frantathefranta/home-ops//.renovate/labels.json5',
     'github>frantathefranta/home-ops//.renovate/groups.json5',
