@@ -29,5 +29,6 @@ spec:
             - admin
       joinStrategy: csv
   preferShortUsername: true
+  refreshTokenExpiry: 604800
   strictRedirectUrl: true
   disableConsentPrompt: true
