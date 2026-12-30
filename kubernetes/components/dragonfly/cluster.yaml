@@ -29,6 +29,7 @@ spec:
     - --maxmemory=$(MAX_MEMORY)Mi
     - --proactor_threads=2
     - --cluster_mode=emulated
+    - --default_lua_flags=allow-undeclared-keys
     - --s3_endpoint=rgw.franta.us
     - --s3_use_https=true
     - --s3_sign_payload=true
