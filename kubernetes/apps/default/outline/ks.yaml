@@ -45,6 +45,12 @@ spec:
     name: flux-system
     namespace: flux-system
   wait: false
+  patches:
+    - target:
+        kind: PostgresCluster
+      patch: |-
+        - op: remove
+          path: /spec/dataSource
   postBuild:
     substitute:
       APP: *app
