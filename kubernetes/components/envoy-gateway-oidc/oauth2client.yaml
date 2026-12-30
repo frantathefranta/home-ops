@@ -12,6 +12,7 @@ spec:
   origin: https://${APP_SUBDOMAIN:-${APP}}.franta.us
   redirectUrl:
     - https://${APP_SUBDOMAIN:-${APP}}.franta.us/oauth2/callback
+  refreshTokenExpiry: 604800
   scopeMap:
     - group: ${APP_SCOPE_GROUP:-people}
       scopes:
